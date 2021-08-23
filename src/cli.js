@@ -9,7 +9,7 @@ function parseArgumentsIntoOptions(rawArgs) {
         .option('yes', 'Skip prompts')
 
     const options = args.parse(rawArgs, {
-        name: 'create-tooling'
+        name: 'create-atlas'
     })
 
     return {

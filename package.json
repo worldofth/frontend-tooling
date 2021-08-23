@@ -1,10 +1,10 @@
 {
-  "name": "create-tooling",
+  "name": "create-atlas",
   "version": "1.0.0",
   "description": "setup Escape frontend tooling",
   "main": "src/index.js",
   "bin": {
-    "create-tooling": "bin/create-tooling"
+    "create-atlas": "bin/create-atlas"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
