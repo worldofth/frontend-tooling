@@ -1,0 +1,209 @@
+.c-slider {
+    position: relative;
+
+    &[data-dots='false'] {
+        padding-bottom: 0;
+    }
+
+    &__viewport {
+        overflow: hidden;
+    }
+
+    &__track {
+        display: flex;
+        overflow-x: auto;
+
+        > * {
+            flex: 0 0 100%;
+        }
+    }
+
+    @for $i from 2 through 4 {
+        &[data-slides-to-show='#{$i}'] &__track > * {
+            flex: 0 0 #{100% / $i};
+        }
+    }
+
+    &__slide {
+        &:focus {
+            outline: none;
+        }
+
+        &.focus-visible {
+            outline: 2px solid get-color('primary', 50);
+        }
+
+        &:focus-visible {
+            outline: 2px solid get-color('primary', 50);
+        }
+    }
+
+    &[data-init] &__track {
+        overflow-x: visible;
+    }
+
+    &[data-slides-to-show='4'] &__track > * {
+        flex: 0 0 50%;
+
+        @include min(md) {
+            flex: 0 0 25%;
+        }
+    }
+
+    &__dots {
+        position: absolute;
+        bottom: space(6);
+        left: 0;
+        display: flex;
+    }
+
+    &__dot {
+        position: relative;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        overflow: hidden;
+
+        + * {
+            margin-left: space(2);
+        }
+
+        &:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: get-color('neutral', 'o-50');
+        }
+
+        &:hover:before,
+        &[data-active]:before {
+            background-color: get-color('primary', 50);
+        }
+
+        &.focus-visible {
+            outline: 2px solid get-color('primary', 50);
+        }
+
+        &:focus-visible {
+            outline: 2px solid get-color('primary', 50);
+        }
+    }
+
+    &[data-background='dark'] &__dot:before {
+        background-color: get-color('neutral', 100);
+    }
+
+    &[data-background='dark'] &__dot:hover:before,
+    &[data-background='dark'] &__dot[data-active]:before {
+        background-color: get-color('secondary', 50);
+    }
+
+    &[data-background='dark'][style*='--secondary'] &__dot:hover:before,
+    &[data-background='dark'][style*='--secondary'] &__dot[data-active]:before,
+    &[data-background='dark'][data-dot-color='primary'] &__dot:hover:before,
+    &[data-background='dark'][data-dot-color='primary'] &__dot[data-active]:before {
+        background-color: get-color('primary', 50);
+    }
+
+    &__controls {
+        display: flex;
+        align-items: center;
+        color: get-color('primary', 50);
+
+        > * + * {
+            margin-left: space(4);
+        }
+    }
+
+    &[data-align='center'] &__controls {
+        justify-content: center;
+    }
+
+    &[data-background='dark'] &__controls {
+        color: get-color('neutral', 100);
+    }
+
+    &__controls &__dots {
+        position: static;
+    }
+
+    &__arrow {
+        z-index: 1;
+        color: inherit;
+        padding: 0;
+        background-color: transparent;
+        width: 48px;
+        height: 48px;
+
+        svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        &.focus-visible {
+            outline: 2px solid get-color('primary', 50);
+            outline-offset: -2px;
+        }
+
+        &:focus-visible {
+            outline: 2px solid get-color('primary', 50);
+            outline-offset: -2px;
+        }
+    }
+
+    &__skip-btn {
+        --transition-duration: #{$userInactive};
+
+        position: absolute;
+        opacity: 0;
+        left: 0;
+        background-color: get-color('neutral', 100);
+        box-shadow: var(--box-shadow);
+        padding: space(2);
+        transition: opacity var(--transition-duration) $easeOut,
+            transform var(--transition-duration) $easeOut;
+        z-index: 20;
+        pointer-events: none;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
+        &:focus-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        &.focus-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        &:first-child {
+            top: 0;
+        }
+
+        &:first-child:focus-visible {
+            transform: translateY(-100%);
+        }
+
+        &:first-child.focus-visible {
+            transform: translateY(-100%);
+        }
+
+        &:last-child {
+            bottom: 0;
+        }
+
+        &:last-child:focus-visible {
+            transform: translateY(100%);
+        }
+
+        &:last-child.focus-visible {
+            transform: translateY(100%);
+        }
+    }
+}

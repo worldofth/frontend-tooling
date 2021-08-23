@@ -6,11 +6,11 @@
         "build-storybook": "build-storybook -s ./resources/assets/ -o ./public/design"
     },
     "devDependencies": {
-        "@storybook/addon-a11y": "^6.1.21",
-        "@storybook/addon-actions": "^6.1.21",
-        "@storybook/addon-essentials": "^6.1.21",
-        "@storybook/addon-links": "^6.1.21",
-        "@storybook/vue": "^6.1.21",
+        "@storybook/vue": "^6.3.7",
+        "@storybook/addon-links": "^6.3.7",
+        "@storybook/addon-essentials": "^6.3.7",
+        "@storybook/addon-actions": "^6.3.7",
+        "vue-loader": "^15.9.8",
         "@whitespace/storybook-addon-html": "^4.2.0",
         "axe-core": "4.0.1",
         "css-loader": "^5.1.1",
@@ -18,7 +18,6 @@
         "sass-loader": "^10.1.1",
         "style-loader": "^2.0.0",
         "vue": "^2.6.12",
-        "vue-loader": "^15.9.6",
         "vue-template-compiler": "^2.6.12"
     }
 }

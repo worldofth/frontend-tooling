@@ -1,0 +1,126 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Build/Layout/Layout" />
+
+# Layout
+
+There are 3 main elements that comprise the tools we use to create layouts.
+
+The overall structure you will see repeated is as follows:
+
+```html
+<section>
+    <div class="l-wrapper">
+        <div>One Column</div>
+
+        <div class="l-halves">
+            <div>First half</div>
+            <div>Second Half</div>
+        </div>
+    </div>
+</section>
+```
+
+## L-wrapper
+
+The Wrapper is the first major part, it creates a Grid for all child elements to sit on. This grid controls firstly the avaible width for it's children.
+
+| Width | Description |
+| ----- | ----------- |
+| [Content](/?path=/story/build-layout-examples--one-column) | this is the default width assigned to all children, it is 1128px wide |
+| [Full-bleed](/?path=/story/build-layout-examples--one-column-full-bleed) | full bleed is slightly wider than content width, allowing us to bleed some components out further on the page |
+| [Full-page](/?path=/story/build-layout-examples--one-column-full-page) | this stretches from the left to right of the viewport, but does not touch the edges of the screen as it's padded out from the side |
+| [Cover](/?path=/story/build-layout-examples--one-column-cover) | covers the full width of the page, touching the sides of the screen |
+| 8column | 8 column width |
+| 10column | 10 column width |
+
+To apply widths to children you add the data attribute data-width, this can be added to any child of .l-wrapper
+
+```html
+<section>
+    <div class="l-wrapper">
+        <div data-width="cover">One Column</div>
+    </div>
+</section>
+```
+
+<p>&nbsp;</p>
+
+## Multi columns
+
+The next part of the layout system is the column layout classes like l-halves.
+
+These classes create thier own grid and spacing, normally used as child elements of l-wrapper. But can be used else where as we don't specify a width to them, so you can add .l-halves inside a .l-third if you want.
+
+we also have classes for stuff like two thirds and three quarters, to account for un-equal sized columns as well.
+
+```html
+    <section>
+    <div class="l-wrapper">
+        <div class="l-two-thirds">
+            <div>Two thirds</div>
+            <div>One third</div>
+        </div>
+    </div>
+</section>
+```
+
+| Columns | Description |
+| ------- | ----------- |
+| [halves](/?path=/story/build-layout-examples--halves) | 2 equals halves |
+| [thirds](?path=/story/build-layout-examples--thirds) | 3 equals thirds |
+| [two thirds](/?path=/story/build-layout-examples--two-thirds) | two thirds left, one third right |
+| [one third two thirds](/?path=/story/build-layout-examples--one-third-two-thirds) | one third left, two thirds right |
+| [Quarters](/?path=/story/build-layout-examples--quarters) | 4 equal quarters |
+| [Three quarters](/?path=/story/build-layout-examples--three-quarters) | 3 quarters left, 1 quarter right |
+| [quarter three quarters](/?path=/story/build-layout-examples--quarter-three-quarters) | 1 quarter left, 3 quarters right |
+
+<p>&nbsp;</p>
+
+## Bleed columns
+
+Width the .l-wrapper we have the ability to have partially bleed columns, for instance we have the ability to have half columns where the first half stretches out to the full-bleed width, while the second column stays within the content width.
+
+| Columns | Description |
+| ------- | ----------- |
+| [halves left bleed](/?path=/story/build-layout-examples--half-full-bleed-left) | left column starts are full-bleed |
+| [halves right bleed](/?path=/story/build-layout-examples--half-full-bleed-right) | right column finishes at full-bleed |
+| [two thirds left bleed](/?path=/story/build-layout-examples--two-thirds-left-bleed) | two thirds left column starts a full-bleed |
+| [third two thirds right bleed](/?path=/story/build-layout-examples--one-third-two-thirds-right-bleed) | two thirds right column finishes at full-bleed |
+
+<p>&nbsp;</p>
+
+## Vertical align
+
+Vertical alignment of columns, by default every grid is vertically aligned to the top
+
+```html
+<div class="l-wrapper">
+    <div class="l-halves" data-valign="center">
+        ...
+    </div>
+</div>
+```
+
+| Align | Description |
+| ----- | ----------- |
+| start | default |
+| center | sets align-items: center |
+| bottom | sets align-items: flex-end |
+
+## Note
+
+no examples are presented in this Doc due it the examples being too wide to show off, for more examples look in the examples folder under Layout.
+
+[Link](/?path=/story/build-layout-examples)
+
+There are controls in each example allowing you to test with various options avaible.
+
+| Control | Description |
+| ------- | ----------- |
+| Wrapper spacing multiplier | This sets the block space between l-wrapper child items in multiples of 8 |
+| Repeat layout | this sets how many duplicates of the wrapper children you want, each child is the same |
+| Layout class | sets the column class you want for all wapper children |
+| Layout width modifier | Sets all the .l-wrapper children's width (in code this can be done seperatly) |
+| Layout spacing multiplier | sets the vertical block spacing for the column classes, best seen with many layout items |
+| Layout item examples | adds example blocks to show off the column classes |

@@ -1,0 +1,12 @@
+//====================
+// z-index
+//====================
+
+$layerIncrement: 20;
+
+$navLayer: $layerIncrement * 1;
+$stickyLayer: $layerIncrement * 2;
+$fixedLayer: $layerIncrement * 3;
+$modalLayer: $layerIncrement * 4;
+$popoverLayer: $layerIncrement * 5;
+$tooltipLayer: $layerIncrement * 6;

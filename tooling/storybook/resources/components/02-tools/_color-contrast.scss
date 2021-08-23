@@ -1,0 +1,17 @@
+// calculate color contrast to decide to use white or black text on a background color
+// https://www.w3.org/TR/AERT/#color-contrast
+
+@function use-white-text($background) {
+    $r: red($background);
+    $g: green($background);
+    $b: blue($background);
+    $sum: round(($r * 299 + $g * 587 + $b * 114) / 1000);
+
+    @debug $sum;
+
+    @if ($sum > 128) {
+        @return 0;
+    }
+
+    @return 1;
+}

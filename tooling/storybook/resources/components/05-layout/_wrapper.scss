@@ -1,0 +1,39 @@
+.l-wrapper {
+    > * {
+        grid-column: content;
+    }
+
+    [data-width='full-bleed'] {
+        grid-column: full-bleed;
+    }
+
+    [data-width='full-page'] {
+        grid-column: full-page;
+    }
+
+    [data-width='cover'] {
+        grid-column: cover-page;
+    }
+
+    [data-width='8column'] {
+        max-width: 744px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    [data-width='10column'] {
+        max-width: 936px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    [data-width='narrow10column'] {
+        max-width: 888px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    [data-align='left'] {
+        margin: 0;
+    }
+}

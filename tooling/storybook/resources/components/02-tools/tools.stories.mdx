@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Build/Tools" />
+
+# Tools
+
+## Colour Contrast
+
+pass it a hex colour and it will return a boolean if it should be on white text or not
+
+```scss
+.test {
+    $backgroundColor: #f00;
+    $color: #000;
+
+    @if(use-white-text($backgroundColor)) {
+        $color: #fff;
+    }
+
+    background-color: $backgroundColor;
+    color: #fff;
+}
+```
+
+## Ratio
+
+we might not need this soon as aspect-ratio: 16 / 9; is slowly gaining browser support, but in the mean time this is a padding bottom trick helper
+
+```scss
+
+.image-wrap {
+    position: relative;
+
+    &:before {
+        content: '';
+        display: block;
+        padding-bottom: ratio(16, 9); // or the dimensions you want like ratio(800, 600);
+    }
+}
+
+```
+
+## units
+
+we have 2 unit functons to strip and add on units, these are not used too often.
+but it's useful to have for changing a Rem to an EM for setting the root font size to 10px instead of 16px
+
+```scss
+$fontSize: 1.8rem;
+
+body {
+    font-size: unit($fontSize, em); // font-size: 1.8em;
+}
+```
+
+## visually Hidden
+
+a useful accessibility mixin, there is also a utility class for it .u-visually-hidden
+
+it does what it says, it only visually hides it allowing screen readers to access the content, as a display: none; will hide it from screen readers.
+
+```scss
+.u-visually-hidden {
+    @include visually-hidden();
+}
+```
+
+## Note
+
+the other tools are described in the design tokens section
+
+Some of the tools that are not mentioned are used to add stuff to :root or are discussed later

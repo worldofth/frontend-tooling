@@ -1,0 +1,7 @@
+.u-visually-hidden {
+    @include visually-hidden();
+
+    + * {
+        margin-top: 0;
+    }
+}

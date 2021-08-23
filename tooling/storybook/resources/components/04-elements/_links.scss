@@ -1,0 +1,90 @@
+a,
+.u-read-more,
+.u-btn-link{
+    position: relative;
+    display: inline-block;
+    background-color: transparent;
+    color: currentColor;
+    text-decoration: none;
+    -webkit-text-decoration-skip: objects;
+    transition: color $userInactive $easeOut;
+    z-index: 0;
+    padding: 0;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none !important;
+    }
+
+    &:not([class]),
+    &[class*='u-read-more'],
+    &[class*='u-btn-link'] {
+        text-decoration: underline;
+
+        @include min(sm) {
+            white-space: nowrap;
+            text-decoration: none;
+        }
+    }
+
+    .u-nav &:not([class]) {
+        text-decoration: none;
+    }
+
+    &:not([class]):after,
+    &[class*='u-read-more']:after,
+    &[class*='u-btn-link']:after {
+        @include min(sm) {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            width: 100%;
+            height: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: transform $userInactive $easeOut;
+            background-color: currentColor;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none !important;
+        }
+    }
+
+    &:hover {
+        transition-duration: $userActive;
+    }
+
+    &:not([class]):hover:after,
+    &[class*='u-read-more']:hover:after,
+    &[class*='u-btn-link']:hover:after {
+        transform: translateX(-50%) scaleX(0.8);
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid get-color('primary', 50);
+        outline-offset: 2px;
+    }
+
+    &.focus-visible {
+        outline: 2px solid get-color('primary', 50);
+        outline-offset: 2px;
+    }
+
+    [class*='h-background--primary'] &:not([class*='u-']):focus-visible,
+    [class*='h-background--secondary'] &:not([class*='u-']):focus-visible {
+        outline: 2px solid get-color('neutral', 100);
+    }
+
+    [class*='h-background--primary'] &:not([class*='u-']).focus-visible,
+    [class*='h-background--secondary'] &:not([class*='u-']).focus-visible {
+        outline: 2px solid get-color('neutral', 100);
+    }
+}
+
+[id] {
+    scroll-margin-top: block-space(4);
+}

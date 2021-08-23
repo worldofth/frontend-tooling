@@ -1,0 +1,22 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+
+<Meta title="Build/Tokens/Timings" />
+
+# Timings
+
+we have 3 major timings
+
+| Name | Time | Description |
+| ---- | ---- | ----------- |
+| $userActive | 400ms | When a user interacts with an element like a hover |
+| $userInactive | 250ms |  After a user stops interacting with an element, like a hover off |
+| $scrollActive | 1250ms | For when an element animates to reveal it'self on scroll |
+
+we normally have **$userInactive** as being slower then **@userActive** so the animation on leave is present but not as destracting
+
+we want **$userActive** to be atleast faster than **300ms** so it's visibly noticeable and faster than **$userInactive**
+
+We try and use easings like **$easeOutExpo** or **$easeOutCubic** for scroll animations and as the initial speed of that easing is very fast with a very slow end it tends to work best with slower speeds, **650ms** and higher is best, though i tend towards **1250ms** for a nice smooth feeling towards then end of the animation.
+
+## Timings examples
+<Story id="build-tokens-examples-timings--timings" />

@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Documentation/Css" />
+
+# Css
+
+we use various css methodolgies in this project
+
+## Cube css
+
+**Link:** [Cube css](https://cube.fyi/)
+
+we don't use all the ideas and concepts from Cube css, we only use the following
+
+- Composition (as in we sepereate out the layout)
+- Utility classes
+- Block (but we use BEM-IT for class naming)
+- Exception (we use data attributes for modifiers which make sense)
+
+We loosely follow these ideas, for instance in composition we have a varaiety of layout classes and utilities instead of putting all layout and composition into a block. Utitlity classes we try and lean on a bit more so we have reusebale snippets of css we can use from project to project. We don't follow the block class names descibed in Cube and we use BEM-IT instead which will be explained later. And finally We do use data attributes to modify the blocks meaning we try not to use the modifiers from BEM.
+
+One last thing we might look into doing but currently don't is organise the classes as suggested by Cube.
+
+## Inverted triangle css
+
+**link:** [IT css](https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/)
+
+This is more of an architectural methodolgy which describes a folder structure in order of most general to most specific.
+
+We use a varation on this with the following structure:
+
+- Settings - basic global settings
+- Design Tokens - colours, fonts etc.
+- Tools - mixins and functions
+- Generic - font faces, normalize
+- Elements - element styles like body, html etc.
+- Layout - grid layouts
+- Utilities - common small bits off css
+- Components
+- Helpers - !important utilities for backgrounds and text
+
+## BEM-IT
+
+**Link:** [BEM](http://getbem.com/), [BEM-IT](https://csswizardry.com/2015/08/bemit-taking-the-bem-naming-convention-a-step-further/)
+
+BEM-IT is a varation on the standard **Block__Element--modifier**.
+The IT stands for Inverted triangle, so it tries to link the class names to the folders they belong to.
+We do this by adding a name space at the start of the class name.
+
+**nameSpace-Block__Element--modifier**
+
+The name spaces we use are:
+
+| Name space | Description |
+| ---------- | ----------- |
+| l- | Layout folder |
+| u- | Utitlties folder |
+| c- | Component folder |
+| h- | Helper folder |
+| js- | For javascript selecting |
+
+we also use data attributes for javascript selecting when it makes sense to
+
+## Font size
+
+we set the base font size of a document to 10px by setting the html size to font-size: 62.5%;
+
+and setting the body size in EM (having to set the body in EM is a bit of a browser quirk from memory)
+
+This allow us to set REM sizes in a more readable format for instance:
+
+```scss
+2.4rem --> 24px
+1rem --> 10px
+```
+
+I think having base 16px and using REM is a mess and is confusing for maintainers.

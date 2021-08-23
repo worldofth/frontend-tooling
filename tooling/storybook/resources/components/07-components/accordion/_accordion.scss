@@ -1,0 +1,123 @@
+.c-accordion {
+    position: relative;
+    text-align: left;
+    width: 100%;
+
+    &__list {
+        margin-top: 32px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    &-list {
+        padding-bottom: block-space(6);
+
+        @include min(sm) {
+            padding-bottom: block-space(12);
+        }
+
+        & + & {
+            margin-top: block-space(-6);
+        }
+    }
+
+    h2 + * {
+        margin-top: 0;
+    }
+
+    &__title {
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        background-color: transparent;
+        font-size: var(--font-size);
+        padding: 0;
+        border-bottom: 1px solid get-color('neutral', 50);
+
+        &-wrap {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        span {
+            display: block;
+            padding: space(3) 0;
+        }
+    }
+
+    &:hover &__title,
+    &[data-active] &__title {
+        color: get-color('secondary', '50');
+    }
+
+    &__icon {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        margin-left: 32px;
+        outline: none;
+        transition: color $userInactive $easeOut;
+
+        svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &__title:focus &__icon,
+    &__title:hover &__icon,
+    &[data-active] &__icon {
+        color: get-color('secondary', 50);
+        outline: none;
+        transition-duration: $userActive;
+    }
+
+    &[data-active] &__icon svg {
+        transform: translate(-50%, -50%) rotate(180deg);
+    }
+
+    &__container {
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+        height: 0;
+        will-change: height;
+        overflow: hidden;
+        transition: height $userInactive $easeOut;
+    }
+
+    &[data-active] &__container {
+        height: auto;
+        transition: height $userActive $easeOut;
+    }
+
+    &__content {
+        padding: block-space(4) 0;
+    }
+
+    &--light {
+        .c-accordion__title {
+            color: get-color('neutral', 100);
+
+            &:focus, &:hover {
+                .c-accordion__icon {
+                    color: get-color('neutral', 100);
+                }
+            }
+        }
+
+        &:hover, &[data-active] {
+            .c-accordion {
+                &__title {
+                    color: get-color('neutral', 100);
+                }
+            }
+        }
+    }
+}

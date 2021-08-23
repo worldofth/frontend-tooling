@@ -1,0 +1,108 @@
+//====================
+//  Colours
+//====================
+
+//  Default Theme
+//====================
+//  Add as many colors and variants as you like, but there must be a color and a variant for it to work
+//  use the function get-color('color', 'variant') when adding colors in your css
+
+// @import './colours.json';
+// exports $default
+
+// primary alt: to be used on grey bgs and primary 50 backgrounds
+
+$default: (
+    primary: (
+        50: #1c9ad7,
+        75: #dbf0fa,
+        'o-20': rgba(28, 154, 215, 0.2),
+        'grad': linear-gradient(to top, #339, ease-in-out, #1c9ad7),
+        'grad-no-ease': linear-gradient(to top, #339, #1c9ad7),
+        'grad-bot': linear-gradient(to bottom, #339, ease-in-out, #1c9ad7)
+    ),
+    primaryAlt: (
+        50: #1a90cb,
+        75: #4ab3e8
+    ),
+    secondary: (
+        50: #339,
+        75: #4747c2
+    ),
+    neutral: (
+        0: #000,
+        50: #ccc,
+        75: #f5f5f5,
+        100: #fff,
+        'o-5': rgba(0, 0, 0, 0.05),
+        'o-10': rgba(0, 0, 0, 0.1),
+        'o-20': rgba(0, 0, 0, 0.2),
+        'o-30': rgba(0, 0, 0, 0.3),
+        'o-50': rgba(0, 0, 0, 0.5),
+        'o-60': rgba(0, 0, 0, 0.6),
+        'grad': linear-gradient(to top, rgba(0, 0, 0, 0), ease-out, rgba(0, 0, 0, 0.6)),
+        'grad-bot': linear-gradient(to bottom, rgba(0, 0, 0, 0), ease-out, rgba(0, 0, 0, 0.6)),
+        'grad-o-30': linear-gradient(to top, rgba(0, 0, 0, 0), ease-out, rgba(0, 0, 0, 0.3)),
+        'grad-bot-o-30': linear-gradient(to bottom, rgba(0, 0, 0, 0), ease-out, rgba(0, 0, 0, 0.3))
+    ),
+    status: (
+        error: #ff4747
+    ),
+    grad: (
+        'hardline': linear-gradient(to right, #339 50%, #1c9ad7 50%)
+    )
+);
+
+//  Demo Theme
+//====================
+//  creates a theme class for use on body tag
+//  must overwrite the default theme names
+
+// $demo: (
+//     primary: (
+//         0: #436149,
+//         25: #65926e,
+//         50: #87c594,
+//         75: #a5d2ae,
+//         100: #c3e1c9
+//     ),
+//     uniques: (
+//         focus: #0082b3
+//     )
+// );
+
+//  Theme list
+//====================
+//  A map of themes, the name will be used to create the theme class
+//  default will not create a class
+
+$themes: (
+    default: $default,
+    // demo: $demo
+);
+
+//  Named colours
+//====================
+
+$namedColors: (
+    backgroundColor: (
+        'neutral',
+        '100'
+    ),
+    fontColor: (
+        'neutral',
+        '0'
+    ),
+    headerColor: (
+        'neutral',
+        '0'
+    ),
+    linkColor: (
+        'neutral',
+        '0'
+    ),
+    linkHover: (
+        'secondary',
+        50
+    )
+);

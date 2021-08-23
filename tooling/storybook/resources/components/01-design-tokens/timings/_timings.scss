@@ -1,0 +1,13 @@
+//====================
+// timings
+//====================
+// these timings are for the basic $easout easing
+
+// active is for a state change anumation on positive interaction
+// inActive is for reverse state change animation, for instance when someone hovers off a button
+$userActive: 400ms;
+$userInactive: 250ms;
+
+// Basic scroll animation timings
+// $easeOutCubic / $easeOutExpo
+$scrollActive: 1250ms;

@@ -1,0 +1,78 @@
+.c-checkbox {
+    --transition-duration: #{$userInactive};
+
+    input {
+        @include visually-hidden();
+    }
+
+    input:hover + label,
+    input:focus + label,
+    input:focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    input:hover + label {
+        cursor: pointer;
+    }
+
+    input.focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    label {
+        user-select: none;
+        position: relative;
+        padding-left: 24px + 8px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+
+        > * {
+            pointer-events: none;
+        }
+
+        a {
+            pointer-events: auto;
+        }
+
+        &:before,
+        svg {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+        }
+
+        svg {
+            top: 50%;
+            left: 5px;
+            width: 14px;
+            height: 12px;
+            color: get-color('primaryAlt', 75);
+            opacity: 0;
+        }
+
+        &:before {
+            content: '';
+            border: 2px solid get-color('neutral', 100);
+            background-color: transparent;
+            transition: border-color var(--transition-duration) $easeOut;
+        }
+    }
+
+    &:hover svg {
+        color: get-color('neutral', 100);
+        opacity: 1;
+    }
+
+    input:checked + label svg {
+        opacity: 1;
+    }
+
+    input:focus + label:before,
+    input:hover + label:before {
+        border-color: get-color('primaryAlt', 75);
+    }
+}

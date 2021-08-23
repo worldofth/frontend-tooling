@@ -1,0 +1,17 @@
+//====================
+//  breakpoints
+//====================
+
+// commonly used breakpoints
+// but make sure the content works and use adhoc sizes instead of just relying on these
+$commonBreakpoints: (
+    xxxs: 360,
+    xxs: 450,
+    xs: 560,
+    sm: 768,
+    md: 1024,
+    lg: 1200,
+    xl: 1366,
+    xxl: 1920,
+    xxxl: 2560
+);

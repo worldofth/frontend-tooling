@@ -1,0 +1,20 @@
+// @each $themeName, $themeMap in $themes {
+$themeMap: map-get($themes, default);
+
+@each $colorName, $colorVariants in $themeMap {
+    @each $variantName, $color in $colorVariants {
+        .h-background--#{$colorName}-#{$variantName} {
+            --h-background-color: #{get-color($colorName, $variantName)};
+
+            background-color: get-color($colorName, $variantName);
+        }
+    }
+}
+
+.h-background--neutral-75 {
+    h2,
+    h4,
+    .h-text--primary-50 {
+        color: get-color('primaryAlt', 50);
+    }
+}

@@ -1,0 +1,10 @@
+.u-sticky {
+    @include min(sm) {
+        position: sticky;
+        top: 40px;
+
+        body.loggedin & {
+            top: 40px + 48px;
+        }
+    }
+}

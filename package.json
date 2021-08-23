@@ -11,9 +11,20 @@
   },
   "author": "",
   "license": "ISC",
+  "devDependencies": {
+    "eslint": "^7.21.0",
+    "eslint-config-prettier": "^8.1.0",
+    "eslint-plugin-prettier": "^3.3.1",
+    "prettier": "^2.2.1",
+    "prettier-stylelint": "^0.4.2",
+    "stylelint": "^13.13.1",
+    "stylelint-config-standard": "^20.0.0",
+    "stylelint-scss": "^3.19.0"
+  },
   "dependencies": {
     "args": "^5.0.1",
     "chalk": "^4.1.2",
+    "edit-package-json": "^0.4.0",
     "esm": "^3.2.25",
     "execa": "^5.1.1",
     "inquirer": "^8.1.2",

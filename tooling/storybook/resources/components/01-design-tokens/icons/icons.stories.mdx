@@ -1,0 +1,39 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+
+<Meta title="Build/Tokens/Icons" />
+
+# Icons
+
+<p>&nbsp;</p>
+
+<Story id="build-tokens-examples-icons--icons" />
+
+<p>&nbsp;</p>
+
+## Icon Notes
+
+all icons we use are in the folder svgicons in assets, these are then combinded into a single svg file called svgicons.svg located in the images folder.
+
+Each icon is converted into a symbol meaning we can add our icons using the following syntax:
+
+```html
+<svg>
+    <use xlink:href="images/svgicons.svg#logo"></use>
+</svg>
+```
+
+we manually minify svgs using the tool https://jakearchibald.github.io/svgomg/
+
+the reason for manual minification is the tool allows for combining paths together, but it limited by groups so we can go in and add and remove groups to make sure it's as small as possible. Or make sure groups still exist for colour controlling.
+
+To colour the icons we set fills and strokes to "currentColor" meaning if we have a svg with both a stroke and a fill we can use one css style to colour it.
+
+If we have an icon with 2 colours, we set 1 shape or set of shapes "currentColor" and remove the fill="" from the other. This allows us to fill 1 colour and use color to set the other colour.
+
+```html
+//this outputs a white tick with a blue background circle
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: blue; colour: #fff;">
+  <circle cx="12" cy="12" r="12"/>
+  <path fill="currentColor" d="M9.9 16L6 12.2l1.2-1.1 2.7 2.5L15.8 8 17 9.2z"/>
+</svg>
+```

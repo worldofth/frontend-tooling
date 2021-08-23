@@ -1,0 +1,69 @@
+.c-radio {
+    --transition-duration: #{$userInactive};
+
+    input {
+        @include visually-hidden();
+    }
+
+    input:hover + label,
+    input:focus + label,
+    input:focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    input:hover + label {
+        cursor: pointer;
+    }
+
+    input.focus-visible + label {
+        --transition-duration: #{$userActive};
+    }
+
+    label {
+        user-select: none;
+        position: relative;
+        padding-left: 24px + 8px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+
+        &:before,
+        &:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        &:before {
+            left: 0;
+            width: 24px;
+            height: 24px;
+            border: 2px solid get-color('neutral', 100);
+            background-color: transparent;
+        }
+
+        &:after {
+            left: 7px;
+            width: 10px;
+            height: 10px;
+            background-color: get-color('primaryAlt', 75);
+            opacity: 0;
+        }
+    }
+
+    &:hover label:after {
+        opacity: 1;
+        background-color: get-color('neutral', 100);
+    }
+
+    input:checked + label:after {
+        opacity: 1;
+    }
+
+    input:focus + label:before,
+    input:hover + label:before {
+        border-color: get-color('primaryAlt', 75);
+    }
+}

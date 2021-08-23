@@ -1,0 +1,10 @@
+:root {
+    @include colorVars;
+    @include fontSizes;
+    @include space;
+
+    --space: #{block-space(3)};
+    --scroll-duration: #{$scrollActive};
+    --scroll-ease: #{$easeOutExpo};
+    --box-shadow: #{$boxShadow};
+}

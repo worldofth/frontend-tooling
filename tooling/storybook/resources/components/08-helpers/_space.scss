@@ -1,0 +1,21 @@
+$breakpointNames: map-keys($commonBreakpoints);
+
+[style*='--space-multi:'] {
+    --space: calc(var(--base-space) * var(--space-multi));
+}
+
+[style*='--block-space-multi:'] {
+    --space: calc(var(--block-space) * var(--block-space-multi));
+}
+
+@each $breakpointName in $breakpointNames {
+    @include min($breakpointName) {
+        [style*='--space-times-#{$breakpointName}:'] {
+            --space: calc(var(--base-space) * var(--space-times-#{$breakpointName}));
+        }
+
+        [style*='--block-space-multi-#{$breakpointName}:'] {
+            --space: calc(var(--block-space) * var(--block-space-multi-#{$breakpointName}));
+        }
+    }
+}
