@@ -1,15 +1,16 @@
 {
     "scripts": {
         "serv": "gulp serv",
-        "storybook": "start-storybook -s ./resources/assets/ --no-manager-cache",
+        "storybook": "start-storybook -s ./resources/assets/ --no-manager-cache -p 3000",
         "prebuild-storybook": "gulp preStorybookBuild",
         "build-storybook": "build-storybook -s ./resources/assets/ -o ./public/design"
     },
     "devDependencies": {
-        "@storybook/vue": "^6.3.7",
-        "@storybook/addon-links": "^6.3.7",
-        "@storybook/addon-essentials": "^6.3.7",
-        "@storybook/addon-actions": "^6.3.7",
+        "@storybook/vue": "^6.4.10",
+        "@storybook/addon-links": "^6.4.10",
+        "@storybook/addon-essentials": "^6.4.10",
+        "@storybook/addon-actions": "^6.4.10",
+        "@storybook/addon-docs": "^6.4.10",
         "vue-loader": "^15.9.8",
         "@whitespace/storybook-addon-html": "^4.2.0",
         "axe-core": "4.0.1",

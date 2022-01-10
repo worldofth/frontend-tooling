@@ -4,8 +4,15 @@ import path from 'path'
 import { promisify } from 'util'
 import Listr from 'listr'
 import { projectInstall } from 'pkg-install'
+import execa from 'execa'
 
-import { copyToolingFiles, addNvmrc, setupPackageJson, appendStorybookGulpfile } from './tasks'
+import {
+    copyToolingFiles,
+    addNvmrc,
+    setupPackageJson,
+    appendStorybookGulpfile,
+    appendServiceWorkerGulpfile
+} from './tasks'
 
 const access = promisify(fs.access)
 
@@ -36,6 +43,9 @@ export async function createTooling(options) {
     const storybookDirectory = path.resolve(basePath, 'storybook')
     options.storybookDirectory = storybookDirectory
 
+    const serviceWorkerDirectory = path.resolve(basePath, 'serviceworker')
+    options.serviceWorkerDirectory = serviceWorkerDirectory
+
     const tasks = new Listr([
         {
             title: 'Copy common files',
@@ -61,8 +71,38 @@ export async function createTooling(options) {
             enabled: () => options.includeStorybook
         },
         {
+            title: 'Copy Service Worker files',
+            task: () =>
+                copyToolingFiles(options.serviceWorkerDirectory, options.targetDirectory, [
+                    '.gitignore',
+                    'package.json',
+                    'gulpfile.js'
+                ]),
+            enabled: () => options.includeServiceWorkerBuild
+        },
+        {
+            title: 'Add Service Worker gulp tasks',
+            task: () => appendServiceWorkerGulpfile(options),
+            enabled: () => options.includeServiceWorkerBuild
+        },
+        {
             title: 'Add .nvmrc using current node version: ' + process.version,
             task: () => addNvmrc(options)
+        },
+        {
+            title: 'Add frontend submodule',
+            task: () =>
+                execa('git', [
+                    'submodule',
+                    'add',
+                    'git@github.com:the-escape/frontend.git',
+                    'resources'
+                ]).then((results) => {
+                    if (results.exitCode !== 0) {
+                        console.log(results)
+                    }
+                }),
+            enabled: () => options.includeFrontendSubmodule
         },
         {
             title: 'setup package.json',
@@ -89,7 +129,13 @@ export async function createTooling(options) {
     console.log('==================')
     console.log('Add the following to your .gitignore')
     console.log('build-options.js')
+    if (options.includeFrontendSubmodule) {
+        console.log('')
+        console.log('%s', chalk.yellow('Remeber to create a new branch for the frontend submodule'))
+        console.log('cd resources && git checkout -b %projectname%')
+    }
     console.log('')
     console.log('%s Project ready', chalk.green.bold('DONE'))
+    console.log('')
     return true
 }

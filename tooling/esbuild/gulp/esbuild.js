@@ -18,7 +18,7 @@ function EsBuild({ isProduction, src, dest }, watch) {
         outdir: dest.basePath + dest.js,
         legalComments: 'eof',
         metafile: true,
-        external: ['*.svg', '*.png']
+        external: ['*.svg', '*.png', '*.jpg']
     }
 
     if (watch) {

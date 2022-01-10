@@ -33,6 +33,22 @@ export async function appendStorybookGulpfile(options) {
     }
 }
 
+export async function appendServiceWorkerGulpfile(options) {
+    try {
+        const gulpfile = await readFile(options.basePath + '/serviceworker/gulpfile.js')
+
+        if (await exists(options.targetDirectory + '/gulpfile.js')) {
+            await appendFile(options.targetDirectory + '/gulpfile.js', gulpfile)
+        } else {
+            await writeFile(options.targetDirectory + '/gulpfile.js', gulpfile)
+        }
+    } catch (err) {
+        console.error('%s Failed to add service worker gulp tasks', chalk.red.bold('ERROR'))
+        console.error(err)
+        process.exit(1)
+    }
+}
+
 export async function addNvmrc(options) {
     try {
         const filePath = path.resolve(options.targetDirectory, '.nvmrc')
@@ -45,8 +61,8 @@ export async function addNvmrc(options) {
 }
 
 export async function setupPackageJson(options) {
-    const bunderPackageExists = await exists(options.toolingDirectory + '/package.json')
-    if (!bunderPackageExists) {
+    const bundlerPackageExists = await exists(options.toolingDirectory + '/package.json')
+    if (!bundlerPackageExists) {
         console.error(
             '%s Failed to find ' + options.bundler + ' Package.json',
             chalk.red.bold('ERROR')
@@ -71,6 +87,21 @@ export async function setupPackageJson(options) {
     if (options.includeStorybook) {
         const storybookPackage = require(options.basePath + '/storybook/package.json')
         packageObjs.push(storybookPackage)
+    }
+
+    if (options.includeServiceWorkerBuild) {
+        const serviceWorkerPackage = require(options.basePath + '/serviceworker/package.json')
+        packageObjs.push(serviceWorkerPackage)
+    }
+
+    if (options.includeFrontendSubmodule) {
+        const frontendPackageJsonExists = await exists(
+            options.targetDirectory + '/resources/package.json'
+        )
+        if (frontendPackageJsonExists) {
+            const frontendPackageObj = require(options.targetDirectory + '/resources/package.json')
+            packageObjs.push(frontendPackageObj)
+        }
     }
 
     const newPackageObj = {}

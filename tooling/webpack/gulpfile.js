@@ -11,28 +11,31 @@ let config = {
     src: {
         basePath: './resources/',
 
+        //storybook
+        staticAssets: 'assets/',
+
         // assets
         fonts: 'assets/fonts/*.*',
         svgicons: 'assets/svgicons/*.svg',
-        images: 'assets/img/**/*.*',
+        images: 'assets/images/**/*.*',
         vendorSingleFiles: [],
         combinedLibsjsFiles: [],
 
         // css
-        scssFiles: 'assets/sass/**/*.scss',
-        scssMain: 'assets/sass/style.scss',
+        scssFiles: 'components/**/*.scss',
+        scssMain: 'components/main.scss',
 
         // js
-        js: 'assets/js/index.js',
-        watchJs: './resources/assets/js/**/*.*'
+        js: 'components/index.js',
+        watchJs: './resources/components/**/*.*'
     },
     dest: {
-        basePath: './public/assets/',
-        publicPath: '/assets/',
+        basePath: './public/application/themes/the_escape/assets/',
+        publicPath: '/application/themes/the_escape/assets/',
 
         //assets
         fonts: 'fonts/',
-        images: 'img/',
+        images: 'images/',
         vendorjs: 'vendor/',
 
         //css
@@ -53,11 +56,7 @@ const build = gulp.parallel(
     buildCss(config),
     gulp.series(svgStore(config), copyAssets(config))
 )
-const watch = gulp.parallel(
-    watchJS(config),
-    watchCss(config),
-    watchAssets(config)
-)
+const watch = gulp.parallel(watchJS(config), watchCss(config), watchAssets(config))
 
 gulp.task('watch', watch)
 gulp.task('build', build)

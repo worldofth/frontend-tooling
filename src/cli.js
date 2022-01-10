@@ -5,7 +5,9 @@ import { createTooling } from './main'
 function parseArgumentsIntoOptions(rawArgs) {
     args.option('install', 'Automatically install dependancies')
         .option('bundler', 'Select js bundler')
-        .option('storybook', 'include storybook')
+        .option('storybook', 'add storybook')
+        .option('frontend', 'add frontend submodule')
+        .option('serviceworker', 'add service worker build')
         .option('yes', 'Skip prompts')
 
     const options = args.parse(rawArgs, {
@@ -16,7 +18,9 @@ function parseArgumentsIntoOptions(rawArgs) {
         skipPrompts: options.yes || false,
         bundler: options.bundler,
         runInstall: options.install || false,
-        includeStorybook: options.storybook
+        includeStorybook: options.storybook,
+        includeFrontendSubmodule: options.frontend,
+        includeServiceWorkerBuild: options.serviceworker
     }
 }
 
@@ -49,11 +53,33 @@ async function promptForMissingOptions(options) {
         })
     }
 
+    if (!options.includeFrontendSubmodule) {
+        questions.push({
+            type: 'confirm',
+            name: 'includeFrontendSubmodule',
+            message: 'Do you want to add the frontend submodule?',
+            default: false
+        })
+    }
+
+    if (!options.includeServiceWorkerBuild) {
+        questions.push({
+            type: 'confirm',
+            name: 'includeServiceWorkerBuild',
+            message: 'Do you want to add the service worker build?',
+            default: false
+        })
+    }
+
     const answers = await inquirer.prompt(questions)
     return {
         ...options,
         bundler: options.bundler || answers.bundler,
-        includeStorybook: options.includeStorybook || answers.includeStorybook
+        includeStorybook: options.includeStorybook || answers.includeStorybook,
+        includeFrontendSubmodule:
+            options.includeFrontendSubmodule || answers.includeFrontendSubmodule,
+        includeServiceWorkerBuild:
+            options.includeServiceWorkerBuild || answers.includeServiceWorkerBuild
     }
 }
 
