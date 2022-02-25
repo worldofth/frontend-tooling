@@ -1,9 +1,9 @@
 {
     "scripts": {
-        "serv": "gulp serv",
-        "storybook": "start-storybook -s ./resources/assets/ --no-manager-cache -p 3000",
+        "serv": "STORYBOOK=true gulp serv",
+        "storybook": "STORYBOOK=true start-storybook -s ./resources/assets/ --no-manager-cache -p 3000",
         "prebuild-storybook": "gulp preStorybookBuild",
-        "build-storybook": "build-storybook -s ./resources/assets/ -o ./public/design"
+        "build-storybook": "STORYBOOK=true build-storybook -s ./resources/assets/ -o ./public/design"
     },
     "devDependencies": {
         "@storybook/vue": "^6.4.10",
