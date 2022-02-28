@@ -2,6 +2,7 @@
 import inquirer from 'inquirer'
 import { createTooling } from './main'
 import { program } from 'commander'
+import { Component } from './component'
 
 function parseArgumentsIntoOptions(rawArgs, cb) {
     program
@@ -102,7 +103,7 @@ export async function cli(args) {
                 await createTooling(options)
                 return
             case 'component':
-                console.log('component', options)
+                await Component(options)
                 return
         }
     }
