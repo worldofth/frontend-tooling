@@ -8,8 +8,10 @@
 export default {
     name: '%{slug}name%',
     props: {
-        label: String,
-        default: '%{cap}name%'
+        label: {
+            type: String,
+            default: '%{cap}name%'
+        }
     }
 }
 </script>

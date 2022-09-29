@@ -1,6 +1,6 @@
 @use '../../01-design-tokens' as *;
 @use '../../02-tools' as *;
 
-.%{slug}name% {
+.c-%{slug}name% {
     color: var(--primary-50);
 }
