@@ -1,6 +1,6 @@
 import path from 'path'
 import ncp from 'ncp'
-// import replaceStream from 'replaceStream'
+import replaceStream from 'replaceStream'
 import { promisify } from 'util'
 import fs from 'fs'
 
@@ -26,16 +26,16 @@ export async function Component({ name }) {
     const newFolder = path.resolve(targetDirectory, replaceMap.slug)
 
     await mkdir(newFolder)
-    // await copy(basePath, newFolder, {
-    //     clobber: true,
-    //     transform: (read, write) => {
-    //         read.pipe(replaceStream('%{slug}name%', replaceMap.slug))
-    //             .pipe(replaceStream('%{cap}name%', replaceMap.cap))
-    //             .pipe(replaceStream('%{camel}name%', replaceMap.camel))
-    //             .pipe(replaceStream('%{lcamel}name%', replaceMap.lcamel))
-    //             .pipe(write)
-    //     }
-    // })
+    await copy(basePath, newFolder, {
+        clobber: true,
+        transform: (read, write) => {
+            read.pipe(replaceStream('%{slug}name%', replaceMap.slug))
+                .pipe(replaceStream('%{cap}name%', replaceMap.cap))
+                .pipe(replaceStream('%{camel}name%', replaceMap.camel))
+                .pipe(replaceStream('%{lcamel}name%', replaceMap.lcamel))
+                .pipe(write)
+        }
+    })
     await rename(
         newFolder + '/stories/story.stories.js',
         newFolder + `/stories/${replaceMap.slug}.stories.js`
