@@ -10,7 +10,7 @@ const Template = (args) => ({
     setup() {
         return { args }
     },
-    template: '<%{camel}name% v-bind="$props" />'
+    template: '<%{camel}name% v-bind="args" />'
 })
 
 export const %{lcamel}name% = Template.bind({})
