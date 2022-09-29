@@ -5,9 +5,11 @@ export default {
     component: %{camel}name%
 }
 
-const Template = (args, {argTypes}) => ({
-    props: Object.keys(argTypes),
+const Template = (args) => ({
     components: { %{camel}name% },
+    setup() {
+        return { args }
+    },
     template: '<%{camel}name% v-bind="$props" />'
 })
 
